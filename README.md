@@ -8,7 +8,7 @@ https://github.com/user-attachments/assets/76029f9d-f02e-4797-8f8e-32436012575c
 ## Build
 
 ```bash
-cmake -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build --config Release -j
+cmake -B build -A x64
+cmake --build build --config Release --parallel
 ```
 
