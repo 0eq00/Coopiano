@@ -31,6 +31,16 @@ else()
     FetchContent_MakeAvailable(JUCE)
 endif()
 
+include(FetchContent)
+FetchContent_Declare(
+    clap-juce-extensions
+    GIT_REPOSITORY https://github.com/free-audio/clap-juce-extensions.git
+    GIT_TAG        main
+    GIT_SHALLOW    TRUE
+    GIT_SUBMODULES_RECURSE TRUE
+)
+FetchContent_MakeAvailable(clap-juce-extensions)
+
 juce_add_plugin(CoopianoPlugin
     COMPANY_NAME                "0eq00"
     COMPANY_WEBSITE             "https://github.com/0eq00"
@@ -40,11 +50,17 @@ juce_add_plugin(CoopianoPlugin
     NEEDS_MIDI_OUTPUT           FALSE
     IS_MIDI_EFFECT              FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS TRUE
-    COPY_PLUGIN_AFTER_BUILD     TRUE
+    COPY_PLUGIN_AFTER_BUILD     FALSE
     PLUGIN_MANUFACTURER_CODE    Coop
     PLUGIN_CODE                 Cpno
     FORMATS                     ${COOP_PLUGIN_FORMATS}
     PRODUCT_NAME                "Coopiano"
+)
+
+clap_juce_extensions_plugin(
+    TARGET CoopianoPlugin
+    CLAP_ID "0eq00.coopiano.plugin"
+    CLAP_FEATURES instrument synthesizer
 )
 
 juce_generate_juce_header(CoopianoPlugin)
